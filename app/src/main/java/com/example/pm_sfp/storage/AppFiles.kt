@@ -21,4 +21,18 @@ object AppFiles{
             ?.sortedByDescending { it.lastModified() }
             ?: emptyList()
     }
+    fun latestPhotoFile(context: Context): File =
+        File(context.cacheDir, "ultima_foto.jpg")
+
+    fun newPhotoFile(context: Context): File {
+        val ts = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
+        return File(context.cacheDir, "foto_$ts.jpg")
+    }
+
+    fun processedPngFile(context: Context): File =
+        File(context.cacheDir, "foto_procesada.png")
+
+    fun processedJpgFile(context: Context): File =
+        File(context.cacheDir, "foto_procesada.jpg")
+
 }

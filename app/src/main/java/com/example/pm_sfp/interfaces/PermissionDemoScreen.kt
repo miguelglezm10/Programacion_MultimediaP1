@@ -13,39 +13,52 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.example.pm_sfp.interfaces.remeberPernissionState
+import com.example.pm_sfp.interfaces.remeberPermissionState
 import com.example.pm_sfp.storage.AppFiles
-
 @Composable
 
-fun PermissionDemoScreen() {
+fun PermissionDemoScreen(){
     val context = LocalContext.current
 
-//Estado
+//Estado de permisos
     val (audioGranted, requestAudio) = rememberAudioPermission()
+    val (cameraGranted, requestCamera) = rememberCameraPermission()
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(24.dp),
+        modifier = Modifier.
+        fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text("Permiso de Audio")
         Text(if (audioGranted) "Concedido" else "No concedido")
-        Button(onClick = { requestAudio() }) {
+        Button(onClick = {requestAudio()}) {
             Text("Solicitar microfono")
         }
 
         Button(
             onClick = {
                 val file = AppFiles.audioFile(context)
-                Toast.makeText(
-                    context,
-                    "Audio grabado en: \n${file.absolutePath}",
-                    Toast.LENGTH_LONG
-                ).show()
+                Toast.makeText(context, "Audio grabado en: \n${file.absolutePath}", Toast.LENGTH_LONG).show()
             },
             enabled = audioGranted
-        ) { Text("Graba audio") }
+        ) {Text("Graba audio (demo)")}
 
+        Divider()
+
+        Text("Permiso de Camara")
+        Text(if (cameraGranted) "Concedido" else "No concedido")
+
+        Button(onClick = {requestCamera()}) {
+            Text("Solicitar camara")
+        }
+
+        Button(
+            onClick = {
+                val file = AppFiles.newPhotoFile(context)
+                Toast.makeText(context, "Foto guardada en: \n${file.absolutePath}", Toast.LENGTH_LONG).show()
+            },
+            enabled = cameraGranted
+        ) {Text("Echar foto")}
     }
 }

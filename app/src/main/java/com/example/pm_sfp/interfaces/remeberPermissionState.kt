@@ -14,7 +14,7 @@ import androidx.compose.ui.platform.LocalGraphicsContext
 import androidx.core.content.ContextCompat
 
 @Composable
-fun remeberPernissionState(permission: String): Pair<Boolean, () -> Unit> {
+fun remeberPermissionState(permission: String): Pair<Boolean, () -> Unit> {
     val context = LocalContext.current
     var granted by remember {
         mutableStateOf(
@@ -32,4 +32,8 @@ fun remeberPernissionState(permission: String): Pair<Boolean, () -> Unit> {
 
 @Composable
 fun rememberAudioPermission() =
-    remeberPernissionState(android.Manifest.permission.RECORD_AUDIO)
+    remeberPermissionState(android.Manifest.permission.RECORD_AUDIO)
+
+@Composable
+fun rememberCameraPermission() =
+    remeberPermissionState(android.Manifest.permission.CAMERA)

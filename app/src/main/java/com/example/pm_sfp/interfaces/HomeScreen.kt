@@ -1,6 +1,7 @@
 package com.example.pm_sfp.interfaces
 
 import android.widget.Button
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,13 +31,33 @@ fun HomeScreen(navController: NavHostController){
         Text("Proyecto PM", fontSize = 28.sp)
 
 
-        ElevatedButton (
-            onClick = { navController.navigate(Routes.AUDIO) },
+        ElevatedButton (onClick = { navController.navigate(Routes.AUDIO) },
             modifier = Modifier
                 .width(200.dp)
                 .height(60.dp)
         ) {
             Text("Ir a Audio", fontSize = 18.sp)
+        }
+        ElevatedButton (onClick = { navController.navigate(Routes.IMAGE) },
+            modifier = Modifier
+                .width(200.dp)
+                .height(60.dp)
+        ) {
+            Text("Ir a Imagen", fontSize = 18.sp)
+        }
+        ElevatedButton (onClick = { navController.navigate(Routes.CAMERA) },
+            modifier = Modifier
+                .width(200.dp)
+                .height(60.dp)
+        ) {
+            Text("Ir a Camara", fontSize = 18.sp)
+        }
+        ElevatedButton (onClick = { navController.navigate(Routes.VIDEO) },
+            modifier = Modifier
+                .width(200.dp)
+                .height(60.dp)
+        ) {
+            Text("Ir a Video", fontSize = 18.sp)
         }
     }
 }
